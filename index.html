@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questões de Direitos Humanos</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary-color: #1a3a5f;
@@ -13,6 +13,9 @@
             --accent-color: #d4af37;
             --light-color: #f5f5f5;
             --dark-color: #333;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --info-color: #2196f3;
         }
         
         * {
@@ -29,7 +32,7 @@
         }
         
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -54,6 +57,45 @@
             opacity: 0.9;
         }
         
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .tab-button {
+            padding: 12px 20px;
+            background-color: #e0e0e0;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-right: 5px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+        }
+        
+        .tab-button.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .tab-button:hover {
+            background-color: #d0d0d0;
+        }
+        
+        .tab-button.active:hover {
+            background-color: #0f2942;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
         .quiz-container {
             background-color: white;
             border-radius: 8px;
@@ -61,6 +103,21 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             margin-bottom: 30px;
             position: relative;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
         }
         
         .question-number {
@@ -90,6 +147,7 @@
             border-radius: 4px;
             cursor: pointer;
             transition: all 0.3s ease;
+            position: relative;
         }
         
         .option:hover {
@@ -100,6 +158,36 @@
         .option.selected {
             background-color: #e1edf7;
             border-color: var(--primary-color);
+        }
+        
+        .option.correct {
+            background-color: #e7f7e1;
+            border-color: var(--success-color);
+        }
+        
+        .option.incorrect {
+            background-color: #f7e1e1;
+            border-color: var(--secondary-color);
+        }
+        
+        .hint-button {
+            background-color: var(--info-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .hint-container {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-left: 4px solid var(--info-color);
+            border-radius: 4px;
+            display: none;
         }
         
         .navigation {
@@ -143,6 +231,14 @@
         
         #restart-btn:hover {
             background-color: #c19b2e;
+        }
+        
+        .review-btn {
+            background-color: var(--info-color);
+        }
+        
+        .review-btn:hover {
+            background-color: #0b7dda;
         }
         
         .results-container {
@@ -207,6 +303,84 @@
             padding-bottom: 5px;
         }
         
+        .authors-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .authors-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .author-card {
+            display: flex;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .author-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        
+        .author-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .author-info p {
+            margin-bottom: 5px;
+        }
+        
+        .review-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .review-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .review-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .review-answer {
+            margin-bottom: 5px;
+        }
+        
+        .correct-answer {
+            color: var(--success-color);
+        }
+        
+        .incorrect-answer {
+            color: var(--secondary-color);
+        }
+        
         footer {
             text-align: center;
             padding: 20px;
@@ -224,6 +398,26 @@
             .chart-box {
                 width: 100%;
             }
+            
+            .author-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .author-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                margin-bottom: 5px;
+                border-radius: 5px;
+            }
         }
     </style>
 </head>
@@ -234,545 +428,418 @@
     </header>
     
     <div class="container">
-        <div class="article-container">
-            <h2>Evolução Histórica e Fundamentação dos Direitos Humanos</h2>
-            
-            <div class="article-section">
-                <h3>Introdução</h3>
-                <p>Os Direitos Humanos representam um conjunto de princípios e garantias fundamentais inerentes a todos os seres humanos, independentemente de sua nacionalidade, sexo, origem étnica, religião ou qualquer outra condição. Sua evolução histórica demonstra um processo contínuo de reconhecimento e expansão da proteção aos direitos fundamentais, formado a partir de eventos históricos, movimentos sociais e do desenvolvimento do direito internacional.</p>
-            </div>
-            
-            <div class="article-section">
-                <h3>Evolução Histórica dos Direitos Humanos</h3>
-                <p>A trajetória histórica dos Direitos Humanos pode ser dividida em vários marcos importantes. O Período Axial (800 a.C. - 200 a.C.) representou o nascimento espiritual do ser humano, com o surgimento de uma consciência crítica e racional. A Reforma Religiosa no século XVI trouxe a reivindicação do direito à liberdade religiosa, rompendo com a ligação tradicional entre direitos humanos e prerrogativas estamentais.</p>
-                <p>O Iluminismo (séculos XVII e XVIII), com pensadores como John Locke e Immanuel Kant, fortaleceu as ideias sobre a dignidade da pessoa humana. A ascensão do Estado Liberal trouxe a positivação dos direitos humanos em textos escritos, como a Declaração de Independência dos Estados Unidos (1776) e a Declaração dos Direitos do Homem e do Cidadão (1789).</p>
-                <p>A transição para o Estado Social ampliou o conceito de direitos humanos para incluir direitos sociais, econômicos e culturais. O impacto da Segunda Guerra Mundial expôs a fragilidade dos direitos humanos e levou à criação de mecanismos internacionais de proteção, como o Tribunal de Nuremberg.</p>
-                <p>O pós-guerra marcou o início da internacionalização dos direitos humanos, com a criação das Nações Unidas em 1945 e a Declaração Universal dos Direitos Humanos em 1948. A Declaração de Viena (1993) reafirmou a universalidade, indivisibilidade e interdependência dos direitos humanos, reconhecendo a importância das particularidades históricas, culturais e religiosas em sua implementação.</p>
-            </div>
-            
-            <div class="article-section">
-                <h3>Fundamentação dos Direitos Humanos</h3>
-                <p>Segundo o doutrinador Fábio Konder Comparato, a fundamentação dos Direitos Humanos reside na dignidade inerente a cada ser humano. Esta perspectiva refuta o positivismo jurídico, que defende que o fundamento do Direito reside apenas na forma como as leis são criadas e aplicadas, sem recorrer a valores morais ou éticos exteriores ao sistema jurídico.</p>
-                <p>A dignidade humana é apresentada como o verdadeiro fundamento dos direitos humanos, baseando-se em cinco características essenciais: liberdade (capacidade de agir e fazer escolhas éticas), autoconsciência (consciência da própria individualidade e finitude), sociabilidade (desenvolvimento pleno através da convivência social), historicidade (natureza humana em constante transformação) e unicidade existencial (cada ser humano é único e insubstituível).</p>
-                <p>Estas características fundamentam a universalidade dos direitos humanos, que devem ser garantidos independentemente de particularidades individuais ou sociais, pois a dignidade é intrínseca a cada pessoa.</p>
-            </div>
-            
-            <div class="article-section">
-                <h3>Conclusão</h3>
-                <p>A evolução histórica e a fundamentação filosófica dos Direitos Humanos demonstram que estes representam a garantia da dignidade de cada indivíduo. Mesmo com a eventual supressão do Estado-nação, a necessidade e o reconhecimento dos direitos humanos permaneceriam, pois estes representam o próprio sentido da história humana. A dignidade humana não é uma concessão do Estado ou de qualquer outra instituição, mas sim uma característica fundamental de cada ser humano, que impõe o dever de reconhecer e proteger os direitos de todos.</p>
+        <div class="tabs">
+            <button class="tab-button active" data-tab="article">Artigo</button>
+            <button class="tab-button" data-tab="quiz">Questionário</button>
+            <button class="tab-button" data-tab="authors">Autores</button>
+            <button class="tab-button" data-tab="results" id="results-tab" style="display: none;">Resultados</button>
+        </div>
+        
+        <div class="tab-content active" id="article-content">
+            <div class="article-container">
+                <h2>Evolução Histórica e Fundamentação dos Direitos Humanos</h2>
+                
+                <div class="article-section">
+                    <h3>Introdução</h3>
+                    <p>Os Direitos Humanos representam um conjunto de princípios e garantias fundamentais inerentes a todos os seres humanos, independentemente de sua nacionalidade, sexo, origem étnica, religião ou qualquer outra condição. Sua evolução histórica demonstra um processo contínuo de reconhecimento e expansão da proteção aos direitos fundamentais, formado a partir de eventos históricos, movimentos sociais e do desenvolvimento do direito internacional.</p>
+                </div>
+                
+                <div class="article-section">
+                    <h3>Evolução Histórica dos Direitos Humanos</h3>
+                    <p>A trajetória histórica dos Direitos Humanos pode ser dividida em vários marcos importantes. O Período Axial (800 a.C. - 200 a.C.) representou o nascimento espiritual do ser humano, com o surgimento de uma consciência crítica e racional. A Reforma Religiosa no século XVI trouxe a reivindicação do direito à liberdade religiosa, rompendo com a ligação tradicional entre direitos humanos e prerrogativas estamentais.</p>
+                    <p>O Iluminismo (séculos XVII e XVIII), com pensadores como John Locke e Immanuel Kant, fortaleceu as ideias sobre a dignidade da pessoa humana. A ascensão do Estado Liberal trouxe a positivação dos direitos humanos em textos escritos, como a Declaração de Independência dos Estados Unidos (1776) e a Declaração dos Direitos do Homem e do Cidadão (1789).</p>
+                    <p>A transição para o Estado Social ampliou o conceito de direitos humanos para incluir direitos sociais, econômicos e culturais. O impacto da Segunda Guerra Mundial expôs a fragilidade dos direitos humanos e levou à criação de mecanismos internacionais de proteção, como o Tribunal de Nuremberg.</p>
+                    <p>O pós-guerra marcou o início da internacionalização dos direitos humanos, com a criação das Nações Unidas em 1945 e a Declaração Universal dos Direitos Humanos em 1948. A Declaração de Viena (1993) reafirmou a universalidade, indivisibilidade e interdependência dos direitos humanos, reconhecendo a importância das particularidades históricas, culturais e religiosas em sua implementação.</p>
+                </div>
+                
+                <div class="article-section">
+                    <h3>A Constituição Brasileira de 1988 e os Direitos Humanos</h3>
+                    <p>A Constituição Federal de 1988, conhecida como "Constituição Cidadã", representou um marco na proteção dos direitos humanos no Brasil. Ela incorporou em seu texto um extenso catálogo de direitos fundamentais, indo além dos tradicionais direitos civis e políticos para incluir direitos sociais, econômicos e culturais.</p>
+                    <p>O artigo 5º da CF/88 estabelece uma ampla gama de direitos individuais e coletivos, incluindo o princípio da igualdade, a liberdade de expressão, a inviolabilidade da intimidade e da vida privada, entre outros. Além disso, a Constituição prevê em seu artigo 4º, II, que a República Federativa do Brasil rege-se nas suas relações internacionais pelo princípio da prevalência dos direitos humanos.</p>
+                    <p>Outro avanço significativo foi a previsão de que os tratados internacionais de direitos humanos aprovados pelo Congresso Nacional em dois turnos, por três quintos dos votos de cada casa, equivalem às emendas constitucionais (artigo 5º, § 3º), incorporado pela Emenda Constitucional nº 45/2004. Este mecanismo fortalece a proteção internacional dos direitos humanos no ordenamento jurídico brasileiro.</p>
+                </div>
+                
+                <div class="article-section">
+                    <h3>Mecanismos Internacionais de Proteção</h3>
+                    <p>O sistema internacional de proteção dos direitos humanos é composto por diversos mecanismos, dos quais se destacam:</p>
+                    <p><strong>Sistema Global (ONU):</strong> Baseia-se principalmente na Declaração Universal dos Direitos Humanos (1948), no Pacto Internacional sobre Direitos Civis e Políticos (1966) e no Pacto Internacional sobre Direitos Econômicos, Sociais e Culturais (1966). Estes instrumentos formam a Carta Internacional dos Direitos Humanos. O Conselho de Direitos Humanos da ONU, com seus Procedimentos Especiais e o mecanismo de Revisão Periódica Universal, monitora a implementação desses direitos pelos Estados-membros.</p>
+                    <p><strong>Sistema Interamericano:</strong> Composto pela Comissão Interamericana de Direitos Humanos (CIDH) e pela Corte Interamericana de Direitos Humanos. A Convenção Americana sobre Direitos Humanos (Pacto de San José da Costa Rica, 1969) é o principal instrumento jurídico do sistema. O Brasil é signatário desta convenção e reconhece a competência da Corte Interamericana.</p>
+                    <p><strong>Sistema Europeu:</strong> Baseado na Convenção Europeia dos Direitos Humanos (1950) e supervisionado pelo Tribunal Europeu dos Direitos Humanos.</p>
+                    <p><strong>Sistema Africano:</strong> Regido pela Carta Africana dos Direitos Humanos e dos Povos (1981) e supervisionado pela Comissão Africana dos Direitos Humanos e dos Povos e pelo Tribunal Africano dos Direitos Humanos e dos Povos.</p>
+                </div>
             </div>
         </div>
         
-        <div class="quiz-container" id="quiz">
-            <!-- As questões serão inseridas aqui via JavaScript -->
+        <div class="tab-content" id="quiz-content">
+            <div class="quiz-container">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                
+                <div class="question-number" id="question-number">Questão 1 de 10</div>
+                <div class="question" id="question"></div>
+                
+                <div class="options" id="options"></div>
+                
+                <div>
+                    <button class="hint-button" id="hint-button">
+                        <i class="fas fa-lightbulb"></i> Mostrar Dica
+                    </button>
+                    <div class="hint-container" id="hint-container"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button id="prev-btn" disabled>
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button id="next-btn">
+                        Próxima <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="submit-btn" style="display: none;">Finalizar Questionário</button>
+                </div>
+            </div>
         </div>
         
-        <div class="results-container" id="results" style="display: none;">
-            <h2>Resultado</h2>
-            <div class="score" id="score"></div>
-            <div class="attempts-info" id="attempts-info"></div>
-            <button id="restart-btn">Refazer Questionário</button>
+        <div class="tab-content" id="authors-content">
+            <div class="authors-container">
+                <h2>Principais Autores sobre Direitos Humanos</h2>
+                
+                <div class="author-card">
+                    <img src="https://via.placeholder.com/100" alt="Norberto Bobbio" class="author-image">
+                    <div class="author-info">
+                        <h3>Norberto Bobbio</h3>
+                        <p><strong>Nacionalidade:</strong> Italiana</p>
+                        <p><strong>Obras principais:</strong> "A Era dos Direitos", "Teoria do Ordenamento Jurídico"</p>
+                        <p><strong>Contribuições:</strong> Bobbio defendeu a historicidade dos direitos humanos, argumentando que eles não são naturais, mas sim produtos de um processo histórico. Sua obra enfatiza a importância da positivação dos direitos e a necessidade de mecanismos eficazes para sua proteção.</p>
+                    </div>
+                </div>
+                
+                <div class="author-card">
+                    <img src="https://via.placeholder.com/100" alt="Hannah Arendt" class="author-image">
+                    <div class="author-info">
+                        <h3>Hannah Arendt</h3>
+                        <p><strong>Nacionalidade:</strong> Alemã (naturalizada estadunidense)</p>
+                        <p><strong>Obras principais:</strong> "As Origens do Totalitarismo", "A Condição Humana"</p>
+                        <p><strong>Contribuições:</strong> Arendt analisou a crise dos direitos humanos no século XX, especialmente em relação aos refugiados e apátridas. Desenvolveu o conceito do "direito a ter direitos", enfatizando a importância da pertença a uma comunidade política para o exercício efetivo dos direitos.</p>
+                    </div>
+                </div>
+                
+                <div class="author-card">
+                    <img src="https://via.placeholder.com/100" alt="João Baptista Herkenhoff" class="author-image">
+                    <div class="author-info">
+                        <h3>João Baptista Herkenhoff</h3>
+                        <p><strong>Nacionalidade:</strong> Brasileira</p>
+                        <p><strong>Obras principais:</strong> "Direitos Humanos: A Construção Universal de uma Utopia", "Curso de Direitos Humanos"</p>
+                        <p><strong>Contribuições:</strong> Herkenhoff é um dos principais teóricos brasileiros dos direitos humanos, com abordagem que integra aspectos jurídicos, filosóficos e éticos. Defende uma visão dos direitos humanos como processo histórico em constante construção.</p>
+                    </div>
+                </div>
+                
+                <div class="author-card">
+                    <img src="https://via.placeholder.com/100" alt="Flávia Piovesan" class="author-image">
+                    <div class="author-info">
+                        <h3>Flávia Piovesan</h3>
+                        <p><strong>Nacionalidade:</strong> Brasileira</p>
+                        <p><strong>Obras principais:</strong> "Direitos Humanos e o Direito Constitucional Internacional", "Temas de Direitos Humanos"</p>
+                        <p><strong>Contribuições:</strong> Piovesan é especialista em direito constitucional e direitos humanos, com foco na interface entre o direito interno e internacional. Sua obra aborda a incorporação dos tratados internacionais de direitos humanos no ordenamento jurídico brasileiro.</p>
+                    </div>
+                </div>
+                
+                <div class="author-card">
+                    <img src="https://via.placeholder.com/100" alt="Celso Lafer" class="author-image">
+                    <div class="author-info">
+                        <h3>Celso Lafer</h3>
+                        <p><strong>Nacionalidade:</strong> Brasileira</p>
+                        <p><strong>Obras principais:</strong> "A Reconstrução dos Direitos Humanos", "Reconhecimento e Processo"</p>
+                        <p><strong>Contribuições:</strong> Lafer analisa os direitos humanos a partir de uma perspectiva que integra o direito internacional, a filosofia política e as relações internacionais. Destaca-se por suas reflexões sobre a Declaração Universal dos Direitos Humanos e sua relevância contemporânea.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="results-content">
+            <div class="results-container">
+                <h2>Resultados do Questionário</h2>
+                <div class="score" id="score"></div>
+                <div class="attempts-info" id="attempts-info"></div>
+                
+                <button id="restart-btn">Refazer Questionário</button>
+                <button class="review-btn" id="review-btn">Revisar Respostas</button>
+            </div>
             
-            <div class="charts-container" id="charts-container">
-                <!-- Os gráficos serão inseridos aqui via JavaScript -->
+            <div class="charts-container">
+                <div class="chart-box">
+                    <canvas id="performance-chart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <canvas id="category-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="review-container" id="review-container" style="display: none;">
+                <h2>Revisão das Respostas</h2>
+                <div id="review-questions"></div>
             </div>
         </div>
     </div>
     
     <footer>
-        <p>Desenvolvido para estudo de Direitos Humanos - 2025</p>
+        <p>© 2023 Sistema de Questões de Direitos Humanos - Desenvolvido para fins educacionais</p>
     </footer>
 
     <script>
-        // Questões baseadas no material fornecido
+        // Dados das questões
         const questions = [
             {
-                question: "Segundo Karl Jaspers, o que caracterizou o Período Axial (800 a.C. - 200 a.C.)?",
+                question: "Qual documento histórico é considerado o marco inicial da positivação dos direitos humanos no contexto ocidental?",
                 options: [
-                    "O surgimento do Estado moderno",
-                    "O nascimento espiritual do ser humano com consciência crítica e racional",
-                    "A consolidação do direito romano",
-                    "A expansão dos impérios europeus"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual foi a principal contribuição da Reforma Religiosa (século XVI) para os direitos humanos?",
-                options: [
-                    "Estabelecimento do direito divino dos reis",
-                    "Reivindicação do direito à liberdade religiosa",
-                    "Criação do conceito de soberania nacional",
-                    "Unificação das igrejas cristãs"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual pensador iluminista defendia os direitos naturais inalienáveis do homem, limitando o poder do Estado?",
-                options: [
-                    "Immanuel Kant",
-                    "Jean-Jacques Rousseau",
-                    "John Locke",
-                    "Montesquieu"
-                ],
-                answer: 2
-            },
-            {
-                question: "O que Immanuel Kant defendia em relação à dignidade humana?",
-                options: [
-                    "Que era uma concessão do Estado",
-                    "Que deveria ser conquistada através do mérito",
-                    "Que o homem não pode ser usado como meio para fins específicos",
-                    "Que era reservada apenas aos cidadãos de bem"
-                ],
-                answer: 2
-            },
-            {
-                question: "Qual documento histórico consagrou os direitos humanos em textos escritos, marcando a passagem das afirmações filosóficas para um sistema de direitos positivos?",
-                options: [
-                    "Código de Hamurábi",
-                    "Constituição Brasileira de 1988",
+                    "Declaração de Independência dos Estados Unidos (1776)",
                     "Declaração dos Direitos do Homem e do Cidadão (1789)",
-                    "Tratado de Versalhes"
+                    "Magna Carta (1215)",
+                    "Cilindro de Ciro (539 a.C.)"
                 ],
-                answer: 2
+                correctIndex: 3,
+                hint: "Este documento da Pérsia Antiga é considerado por muitos historiadores como a primeira declaração de direitos humanos, proclamando liberdades para todos os cidadãos e abolindo a escravidão.",
+                category: "História"
             },
             {
-                question: "O que marcou a transição do Estado Liberal para o Estado Social?",
+                question: "Qual das seguintes características melhor descreve a natureza dos direitos humanos de acordo com a perspectiva contemporânea?",
                 options: [
-                    "A ênfase exclusiva nos direitos civis e políticos",
-                    "A inclusão de direitos sociais, econômicos e culturais",
-                    "A redução da intervenção estatal na economia",
-                    "O fortalecimento do poder absoluto do monarca"
+                    "São direitos naturais, inatos e anteriores ao Estado",
+                    "São direitos concedidos pelo Estado de acordo com sua conveniência",
+                    "São construções históricas e sociais que evoluem com o tempo",
+                    "São direitos exclusivos dos cidadãos de cada nação"
                 ],
-                answer: 1
+                correctIndex: 2,
+                hint: "Norberto Bobbio, em 'A Era dos Direitos', defende que os direitos humanos não são naturais, mas sim produtos de um processo histórico de conquistas sociais.",
+                category: "Teoria"
             },
             {
-                question: "Qual evento histórico expôs a fragilidade dos direitos humanos e a necessidade de mecanismos internacionais de proteção?",
+                question: "Qual artigo da Constituição Brasileira de 1988 estabelece o princípio da prevalência dos direitos humanos nas relações internacionais do Brasil?",
                 options: [
-                    "A Primeira Guerra Mundial",
-                    "A Revolução Francesa",
-                    "A Segunda Guerra Mundial",
-                    "A Guerra Fria"
+                    "Artigo 1º, III",
+                    "Artigo 4º, II",
+                    "Artigo 5º, § 2º",
+                    "Artigo 170, VI"
                 ],
-                answer: 2
+                correctIndex: 1,
+                hint: "O artigo 4º da CF/88 estabelece os princípios que regem a República Federativa do Brasil em suas relações internacionais. O inciso II trata especificamente da prevalência dos direitos humanos.",
+                category: "Constituição"
             },
             {
-                question: "O que o Tribunal de Nuremberg consolidou em relação aos direitos humanos?",
+                question: "Qual dos seguintes tratados internacionais NÃO faz parte do sistema global de proteção dos direitos humanos da ONU?",
                 options: [
-                    "A soberania nacional absoluta dos Estados",
-                    "A ideia de que a soberania nacional não é absoluta e que indivíduos têm direitos protegidos pelo direito internacional",
-                    "A superioridade jurídica dos sistemas nacionais sobre o direito internacional",
-                    "A impunidade para crimes cometidos por agentes do Estado"
+                    "Pacto Internacional sobre Direitos Civis e Políticos",
+                    "Pacto Internacional sobre Direitos Econômicos, Sociais e Culturais",
+                    "Convenção Americana sobre Direitos Humanos",
+                    "Convenção sobre a Eliminação de Todas as Formas de Discriminação Racial"
                 ],
-                answer: 1
+                correctIndex: 2,
+                hint: "A Convenção Americana sobre Direitos Humanos (Pacto de San José da Costa Rica) faz parte do sistema regional interamericano, não do sistema global da ONU.",
+                category: "Mecanismos Internacionais"
             },
             {
-                question: "Qual documento estabeleceu um padrão de conduta para os Estados em relação aos direitos humanos, apesar de não ter força de lei?",
+                question: "Qual o status hierárquico dos tratados internacionais de direitos humanos no ordenamento jurídico brasileiro, quando aprovados pelo procedimento do artigo 5º, § 3º da CF/88?",
                 options: [
-                    "Carta das Nações Unidas",
-                    "Pacto Internacional de Direitos Civis e Políticos",
-                    "Declaração Universal dos Direitos Humanos",
-                    "Declaração de Viena"
+                    "Têm status de lei ordinária",
+                    "Têm status de lei complementar",
+                    "Têm status supralegal (acima da lei, mas abaixo da Constituição)",
+                    "Têm status de emenda constitucional"
                 ],
-                answer: 2
+                correctIndex: 3,
+                hint: "A Emenda Constitucional nº 45/2004 acrescentou o § 3º ao artigo 5º da CF/88, estabelecendo que os tratados internacionais de direitos humanos aprovados por quórum qualificado equivalem a emendas constitucionais.",
+                category: "Constituição"
             },
             {
-                question: "O que a Declaração de Viena (1993) reafirmou sobre os direitos humanos?",
+                question: "Qual teórico brasileiro é conhecido por defender que os direitos humanos representam uma 'construção universal de uma utopia'?",
                 options: [
-                    "Sua aplicação restrita aos países ocidentais",
-                    "Sua subordinação aos interesses nacionais",
-                    "Sua universalidade, indivisibilidade e interdependência",
-                    "Sua natureza meramente declaratória"
+                    "Celso Lafer",
+                    "Flávia Piovesan",
+                    "João Baptista Herkenhoff",
+                    "Paulo Bonavides"
                 ],
-                answer: 2
+                correctIndex: 2,
+                hint: "João Baptista Herkenhoff é autor da obra 'Direitos Humanos: A Construção Universal de uma Utopia', onde aborda o tema sob perspectiva ética e filosófica.",
+                category: "Autores"
             },
             {
-                question: "Segundo Fábio Konder Comparato, onde reside a justificativa ética e filosófica dos direitos humanos?",
+                question: "Qual conceito foi desenvolvido por Hannah Arendt para descrever a situação dos apátridas que não tinham proteção de nenhum Estado?",
                 options: [
-                    "Na vontade do legislador",
-                    "No poder coercitivo do Estado",
-                    "Na dignidade inerente a cada ser humano",
-                    "Nas tradições culturais de cada sociedade"
+                    "Banalidade do mal",
+                    "Direito a ter direitos",
+                    "Violência simbólica",
+                    "Estado de exceção"
                 ],
-                answer: 2
+                correctIndex: 1,
+                hint: "Em 'As Origens do Totalitarismo', Arendt analisa a condição dos refugiados e apátridas no período entre-guerras, desenvolvendo o conceito do 'direito a ter direitos' como fundamental para a proteção humana.",
+                category: "Autores"
             },
             {
-                question: "Qual filósofo introduziu a utilização do conceito de 'fundamento' no âmbito da ética como a razão justificativa das ações humanas?",
+                question: "Qual órgão do sistema interamericano de direitos humanos tem competência para receber petições individuais por violações de direitos humanos?",
                 options: [
-                    "Aristóteles",
-                    "Immanuel Kant",
-                    "John Locke",
-                    "Thomas Hobbes"
+                    "Corte Interamericana de Direitos Humanos",
+                    "Comissão Interamericana de Direitos Humanos",
+                    "Parlamento Latino-Americano",
+                    "Organização dos Estados Americanos"
                 ],
-                answer: 1
+                correctIndex: 1,
+                hint: "A Comissão Interamericana de Direitos Humanos (CIDH) é o órgão principal do sistema interamericano para receber e analisar petições individuais. A Corte Interamericana atua principalmente em casos contenciosos e emitição de pareceres consultivos.",
+                category: "Mecanismos Internacionais"
             },
             {
-                question: "O que o positivismo jurídico defende em relação ao fundamento do Direito?",
+                question: "Qual dos seguintes direitos é considerado um direito de terceira geração (ou dimensão) conforme a classificação proposta por Karel Vasak?",
                 options: [
-                    "Que reside nos valores morais universais",
-                    "Que se baseia na vontade divina",
-                    "Que reside na forma como as leis são criadas e aplicadas, sem recorrer a valores externos",
-                    "Que deriva da natureza racional do ser humano"
+                    "Direito à vida",
+                    "Direito à educação",
+                    "Direito ao meio ambiente equilibrado",
+                    "Direito à propriedade"
                 ],
-                answer: 2
+                correctIndex: 2,
+                hint: "Karel Vasak propôs a teoria das três gerações de direitos humanos: primeira geração (direitos civis e políticos), segunda geração (direitos econômicos, sociais e culturais) e terceira geração (direitos de solidariedade, como meio ambiente, paz e desenvolvimento).",
+                category: "Teoria"
             },
             {
-                question: "Qual é a crítica de Comparato ao positivismo jurídico?",
+                question: "Qual dispositivo da Constituição Brasileira de 1988 foi incluído pela EC nº 45/2004 para facilitar a incorporação de tratados internacionais de direitos humanos?",
                 options: [
-                    "Que é excessivamente abstrato e desvinculado da realidade",
-                    "Que não oferece uma razão justificativa sólida para a validade do Direito",
-                    "Que privilegia demais os direitos individuais em detrimento dos coletivos",
-                    "Que é incompatível com os sistemas democráticos"
+                    "Artigo 5º, § 1º",
+                    "Artigo 5º, § 2º",
+                    "Artigo 5º, § 3º",
+                    "Artigo 5º, § 4º"
                 ],
-                answer: 1
-            },
-            {
-                question: "Qual tradição influenciou a visão ocidental sobre a dignidade humana destacando a singularidade do homem como criação de um Deus único?",
-                options: [
-                    "Tradição Grega",
-                    "Tradição Judaica",
-                    "Tradição Romana",
-                    "Tradição Oriental"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual tradição influenciou a visão ocidental sobre a dignidade humana enfatizando a racionalidade e a capacidade de autodeterminação?",
-                options: [
-                    "Tradição Grega",
-                    "Tradição Judaica",
-                    "Tradição Romana",
-                    "Tradição Oriental"
-                ],
-                answer: 0
-            },
-            {
-                question: "Qual tradição influenciou a visão ocidental sobre a dignidade humana destacando a ideia de cidadania e direitos?",
-                options: [
-                    "Tradição Grega",
-                    "Tradição Judaica",
-                    "Tradição Romana",
-                    "Tradição Oriental"
-                ],
-                answer: 2
-            },
-            {
-                question: "Qual característica da dignidade humana se refere à capacidade de agir e fazer escolhas éticas?",
-                options: [
-                    "Autoconsciência",
-                    "Liberdade",
-                    "Sociabilidade",
-                    "Historicidade"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual característica da dignidade humana se refere à consciência da própria individualidade e finitude?",
-                options: [
-                    "Autoconsciência",
-                    "Liberdade",
-                    "Sociabilidade",
-                    "Historicidade"
-                ],
-                answer: 0
-            },
-            {
-                question: "Qual característica da dignidade humana se refere ao desenvolvimento pleno através da convivência social?",
-                options: [
-                    "Autoconsciência",
-                    "Liberdade",
-                    "Sociabilidade",
-                    "Historicidade"
-                ],
-                answer: 2
-            },
-            {
-                question: "Qual característica da dignidade humana se refere à natureza humana em constante transformação?",
-                options: [
-                    "Autoconsciência",
-                    "Liberdade",
-                    "Sociabilidade",
-                    "Historicidade"
-                ],
-                answer: 3
-            },
-            {
-                question: "Qual característica da dignidade humana se refere ao fato de que cada ser humano é único e insubstituível?",
-                options: [
-                    "Autoconsciência",
-                    "Liberdade",
-                    "Sociabilidade",
-                    "Unicidade existencial"
-                ],
-                answer: 3
-            },
-            {
-                question: "O que significa a universalidade dos direitos humanos?",
-                options: [
-                    "Que devem ser aplicados apenas nos países ocidentais",
-                    "Que devem ser garantidos independentemente de particularidades individuais ou sociais",
-                    "Que devem seguir um modelo único de implementação em todos os países",
-                    "Que são baseados em princípios religiosos universais"
-                ],
-                answer: 1
-            },
-            {
-                question: "Por que, segundo Comparato, os direitos humanos permaneceriam mesmo com a eventual supressão do Estado-nação?",
-                options: [
-                    "Porque são garantidos por organizações internacionais",
-                    "Porque representam o próprio sentido da história humana",
-                    "Porque estão inscritos na natureza biológica do homem",
-                    "Porque são necessários para a manutenção da ordem global"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual documento estabeleceu pela primeira vez a responsabilidade individual por crimes contra a humanidade?",
-                options: [
-                    "Declaração Universal dos Direitos Humanos",
-                    "Carta das Nações Unidas",
-                    "Estatuto do Tribunal de Nuremberg",
-                    "Pacto de San José da Costa Rica"
-                ],
-                answer: 2
-            },
-            {
-                question: "Qual foi o principal avanço da Declaração Universal dos Direitos Humanos de 1948?",
-                options: [
-                    "Estabelecer sanções para países violadores de direitos humanos",
-                    "Criar um tribunal internacional permanente para julgar crimes contra a humanidade",
-                    "Estabelecer um catálogo universal de direitos aplicáveis a todos os seres humanos",
-                    "Subordinar a soberania dos Estados às determinações da ONU"
-                ],
-                answer: 2
-            },
-            {
-                question: "Qual conceito foi consagrado pela Declaração de Viena de 1993?",
-                options: [
-                    "A primazia dos direitos civis e políticos sobre os direitos sociais",
-                    "A relativização dos direitos humanos com base nas particularidades culturais",
-                    "A indivisibilidade e interdependência de todos os direitos humanos",
-                    "A superioridade do direito interno sobre o direito internacional"
-                ],
-                answer: 2
-            },
-            {
-                question: "Qual é a relação entre dignidade humana e direitos humanos, segundo Comparato?",
-                options: [
-                    "A dignidade humana é uma concessão do Estado através dos direitos humanos",
-                    "Os direitos humanos são a expressão jurídica da dignidade humana",
-                    "A dignidade humana limita o alcance dos direitos humanos",
-                    "Não há relação direta entre os dois conceitos"
-                ],
-                answer: 1
-            },
-            {
-                question: "O que diferencia a perspectiva de Comparato sobre direitos humanos do positivismo jurídico?",
-                options: [
-                    "Comparato defende que o direito deve estar separado da moral",
-                    "Comparato busca um fundamento ético externo ao direito positivo",
-                    "Comparato rejeita a ideia de universalidade dos direitos humanos",
-                    "Comparato defende que apenas os direitos positivados são válidos"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual foi a contribuição do Iluminismo para a fundamentação dos direitos humanos?",
-                options: [
-                    "A defesa do direito divino dos reis",
-                    "A ideia de que os direitos derivam do Estado",
-                    "A concepção de direitos naturais inerentes à pessoa humana",
-                    "A negação da racionalidade como fundamento dos direitos"
-                ],
-                answer: 2
-            },
-            {
-                question: "Qual é o significado da historicidade como característica da dignidade humana?",
-                options: [
-                    "Que os direitos humanos são imutáveis ao longo da história",
-                    "Que a natureza humana é fixa e determinada biologicamente",
-                    "Que a humanidade está em constante processo de transformação",
-                    "Que os direitos humanos devem ser interpretados conforme o contexto histórico"
-                ],
-                answer: 2
-            },
-            {
-                question: "Por que a sociabilidade é considerada uma característica fundamental da dignidade humana?",
-                options: [
-                    "Porque o ser humano desenvolve sua plenitude através da convivência social",
-                    "Porque a sociedade precede o indivíduo em importância",
-                    "Porque os direitos coletivos são superiores aos direitos individuais",
-                    "Porque o Estado é a expressão máxima da organização social"
-                ],
-                answer: 0
-            },
-            {
-                question: "O que significa a unicidade existencial como característica da dignidade humana?",
-                options: [
-                    "Que todos os seres humanos são iguais em direitos e dignidade",
-                    "Que cada pessoa é única e insubstituível",
-                    "Que a existência humana precede a essência",
-                    "Que a vida humana tem valor absoluto"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual a importância do Tribunal de Nuremberg para o desenvolvimento dos direitos humanos?",
-                options: [
-                    "Estabeleceu a primazia do direito internacional sobre o direito interno",
-                    "Consolidou o princípio da responsabilidade individual por crimes contra a humanidade",
-                    "Criou o primeiro código penal internacional",
-                    "Reconheceu a imunidade de chefes de Estado por crimes internacionais"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual a principal crítica à visão ocidental de direitos humanos?",
-                options: [
-                    "Ser excessivamente individualista",
-                    "Não reconhecer a liberdade religiosa",
-                    "Desconsiderar a importância do Estado",
-                    "Negar a universalidade dos direitos"
-                ],
-                answer: 0
-            },
-            {
-                question: "Como a Declaração de Viena de 1993 respondeu às críticas sobre a universalidade dos direitos humanos?",
-                options: [
-                    "Reconheceu a universalidade mas admitiu particularidades nacionais e regionais na implementação",
-                    "Abandonou o princípio da universalidade em favor do relativismo cultural",
-                    "Estabeleceu que cada região deveria ter sua própria declaração de direitos humanos",
-                    "Determinou que os direitos civis e políticos seriam universais, mas os sociais e culturais relativos"
-                ],
-                answer: 0
-            },
-            {
-                question: "Qual a contribuição de Immanuel Kant para a fundamentação filosófica dos direitos humanos?",
-                options: [
-                    "A defesa do utilitarismo como base ética",
-                    "A ideia do imperativo categórico e da dignidade humana",
-                    "A concepção de que os direitos derivam do contrato social",
-                    "A negação da liberdade como fundamento dos direitos"
-                ],
-                answer: 1
-            },
-            {
-                question: "Qual a relação entre a dignidade humana e a universalidade dos direitos humanos?",
-                options: [
-                    "A dignidade é variável conforme a cultura, portanto os direitos humanos não podem ser universais",
-                    "Como a dignidade é inerente a todo ser humano, os direitos devem ser universais",
-                    "A universalidade dos direitos humanos independe do conceito de dignidade",
-                    "A dignidade humana justifica que cada cultura tenha seus próprios direitos humanos"
-                ],
-                answer: 1
-            },
-            {
-                question: "Por que, segundo Comparato, a dignidade humana não pode ser uma concessão do Estado?",
-                options: [
-                    "Porque o Estado é uma instituição recente na história humana",
-                    "Porque a dignidade é anterior e superior ao Estado",
-                    "Porque os Estados frequentemente violam a dignidade humana",
-                    "Porque a dignidade humana deriva do direito internacional"
-                ],
-                answer: 1
+                correctIndex: 2,
+                hint: "A Emenda Constitucional nº 45/2004, conhecida como Reforma do Judiciário, acrescentou o § 3º ao artigo 5º da CF/88, estabelecendo que os tratados internacionais de direitos humanos aprovados por quórum qualificado terão status de emenda constitucional.",
+                category: "Constituição"
             }
         ];
 
-        // Variáveis globais
+        // Variáveis de estado
         let currentQuestion = 0;
+        let userAnswers = Array(questions.length).fill(null);
         let score = 0;
-        let attempts = 0;
-        let userAnswers = [];
-        let attemptsHistory = [];
+        let quizCompleted = false;
+        let hintsShown = Array(questions.length).fill(false);
 
-        // Inicializar o quiz
-        function initQuiz() {
-            const quizContainer = document.getElementById('quiz');
-            quizContainer.innerHTML = '';
+        // Elementos DOM
+        const questionNumberElement = document.getElementById('question-number');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const hintButton = document.getElementById('hint-button');
+        const hintContainer = document.getElementById('hint-container');
+        const prevButton = document.getElementById('prev-btn');
+        const nextButton = document.getElementById('next-btn');
+        const submitButton = document.getElementById('submit-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreElement = document.getElementById('score');
+        const attemptsInfoElement = document.getElementById('attempts-info');
+        const restartButton = document.getElementById('restart-btn');
+        const reviewButton = document.getElementById('review-btn');
+        const reviewContainer = document.getElementById('review-container');
+        const reviewQuestionsElement = document.getElementById('review-questions');
+        const resultsTab = document.getElementById('results-tab');
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestion(currentQuestion);
+            setupEventListeners();
+            setupTabs();
+        });
+
+        // Configurar abas
+        function setupTabs() {
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tab = button.getAttribute('data-tab');
+                    
+                    // Ativar/desativar botões de aba
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Mostrar/ocultar conteúdo da aba
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(`${tab}-content`).classList.add('active');
+                });
+            });
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            prevButton.addEventListener('click', goToPreviousQuestion);
+            nextButton.addEventListener('click', goToNextQuestion);
+            submitButton.addEventListener('click', submitQuiz);
+            restartButton.addEventListener('click', restartQuiz);
+            reviewButton.addEventListener('click', toggleReview);
+            hintButton.addEventListener('click', toggleHint);
+        }
+
+        // Carregar questão
+        function loadQuestion(index) {
+            const question = questions[index];
             
-            // Criar elemento para o número da questão
-            const questionNumber = document.createElement('div');
-            questionNumber.className = 'question-number';
-            questionNumber.textContent = `Questão ${currentQuestion + 1} de ${questions.length}`;
-            quizContainer.appendChild(questionNumber);
+            // Atualizar número da questão
+            questionNumberElement.textContent = `Questão ${index + 1} de ${questions.length}`;
             
-            // Criar elemento para a pergunta
-            const questionElement = document.createElement('div');
-            questionElement.className = 'question';
-            questionElement.textContent = questions[currentQuestion].question;
-            quizContainer.appendChild(questionElement);
+            // Atualizar texto da questão
+            questionElement.textContent = question.question;
             
-            // Criar elemento para as opções
-            const optionsContainer = document.createElement('div');
-            optionsContainer.className = 'options';
-            
-            questions[currentQuestion].options.forEach((option, index) => {
+            // Atualizar opções
+            optionsElement.innerHTML = '';
+            question.options.forEach((option, i) => {
                 const optionElement = document.createElement('div');
-                optionElement.className = 'option';
+                optionElement.classList.add('option');
+                if (userAnswers[index] === i) {
+                    optionElement.classList.add('selected');
+                }
                 optionElement.textContent = option;
-                optionElement.dataset.index = index;
-                optionElement.addEventListener('click', selectOption);
-                optionsContainer.appendChild(optionElement);
+                optionElement.addEventListener('click', () => selectOption(i));
+                optionsElement.appendChild(optionElement);
             });
             
-            quizContainer.appendChild(optionsContainer);
+            // Atualizar dica
+            hintContainer.innerHTML = question.hint;
+            hintContainer.style.display = hintsShown[index] ? 'block' : 'none';
+            hintButton.textContent = hintsShown[index] ? 'Ocultar Dica' : 'Mostrar Dica';
             
-            // Criar botões de navegação
-            const navigationContainer = document.createElement('div');
-            navigationContainer.className = 'navigation';
+            // Atualizar botões de navegação
+            prevButton.disabled = index === 0;
+            if (index === questions.length - 1) {
+                nextButton.style.display = 'none';
+                submitButton.style.display = userAnswers[index] !== null ? 'inline-block' : 'none';
+            } else {
+                nextButton.style.display = 'inline-block';
+                submitButton.style.display = 'none';
+            }
             
-            const prevButton = document.createElement('button');
-            prevButton.textContent = 'Anterior';
-            prevButton.id = 'prev-btn';
-            prevButton.disabled = currentQuestion === 0;
-            prevButton.addEventListener('click', goToPreviousQuestion);
+            // Atualizar barra de progresso
+            progressBar.style.width = `${((index + 1) / questions.length) * 100}%`;
+        }
+
+        // Selecionar opção
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestion] = optionIndex;
+            loadQuestion(currentQuestion);
             
-            const nextButton = document.createElement('button');
-            nextButton.textContent = currentQuestion === questions.length - 1 ? 'Finalizar' : 'Próxima';
-            nextButton.id = 'next-btn';
-            nextButton.disabled = userAnswers[currentQuestion] === undefined;
-            nextButton.addEventListener('click', goToNextQuestion);
-            
-            navigationContainer.appendChild(prevButton);
-            navigationContainer.appendChild(nextButton);
-            
-            quizContainer.appendChild(navigationContainer);
-            
-            // Se já houver uma resposta selecionada para esta questão, marcar a opção
-            if (userAnswers[currentQuestion] !== undefined) {
-                const options = optionsContainer.querySelectorAll('.option');
-                options[userAnswers[currentQuestion]].classList.add('selected');
+            // Se for a última questão, mostrar o botão de enviar
+            if (currentQuestion === questions.length - 1) {
+                submitButton.style.display = 'inline-block';
             }
         }
 
-        // Selecionar uma opção
-        function selectOption(event) {
-            const selectedOption = event.target;
-            const options = document.querySelectorAll('.option');
-            
-            // Remover seleção anterior
-            options.forEach(option => {
-                option.classList.remove('selected');
-            });
-            
-            // Adicionar seleção atual
-            selectedOption.classList.add('selected');
-            
-            // Salvar resposta do usuário
-            userAnswers[currentQuestion] = parseInt(selectedOption.dataset.index);
-            
-            // Habilitar botão de próxima
-            document.getElementById('next-btn').disabled = false;
+        // Alternar visibilidade da dica
+        function toggleHint() {
+            hintsShown[currentQuestion] = !hintsShown[currentQuestion];
+            hintContainer.style.display = hintsShown[currentQuestion] ? 'block' : 'none';
+            hintButton.textContent = hintsShown[currentQuestion] ? 'Ocultar Dica' : 'Mostrar Dica';
         }
 
         // Ir para a próxima questão
         function goToNextQuestion() {
             if (currentQuestion < questions.length - 1) {
                 currentQuestion++;
-                initQuiz();
-            } else {
-                calculateScore();
-                showResults();
+                loadQuestion(currentQuestion);
             }
         }
 
@@ -780,65 +847,158 @@
         function goToPreviousQuestion() {
             if (currentQuestion > 0) {
                 currentQuestion--;
-                initQuiz();
+                loadQuestion(currentQuestion);
             }
         }
 
-        // Calcular pontuação
-        function calculateScore() {
+        // Enviar questionário
+        function submitQuiz() {
+            // Calcular pontuação
             score = 0;
-            for (let i = 0; i < questions.length; i++) {
-                if (userAnswers[i] === questions[i].answer) {
+            questions.forEach((question, index) => {
+                if (userAnswers[index] === question.correctIndex) {
                     score++;
                 }
+            });
+            
+            // Atualizar elementos de resultados
+            scoreElement.textContent = `Você acertou ${score} de ${questions.length} questões`;
+            attemptsInfoElement.textContent = `Sua pontuação: ${Math.round((score / questions.length) * 100)}%`;
+            
+            // Mostrar aba de resultados
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            resultsTab.classList.add('active');
+            
+            tabContents.forEach(content => content.classList.remove('active'));
+            document.getElementById('results-content').classList.add('active');
+            
+            resultsTab.style.display = 'block';
+            quizCompleted = true;
+            
+            // Gerar gráficos
+            generateCharts();
+        }
+
+        // Reiniciar questionário
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = Array(questions.length).fill(null);
+            score = 0;
+            hintsShown = Array(questions.length).fill(false);
+            reviewContainer.style.display = 'none';
+            loadQuestion(currentQuestion);
+            
+            // Voltar para a aba do questionário
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-tab="quiz"]').classList.add('active');
+            
+            tabContents.forEach(content => content.classList.remove('active'));
+            document.getElementById('quiz-content').classList.add('active');
+        }
+
+        // Alternar revisão de respostas
+        function toggleReview() {
+            if (reviewContainer.style.display === 'none') {
+                reviewQuestionsElement.innerHTML = '';
+                
+                questions.forEach((question, index) => {
+                    const reviewItem = document.createElement('div');
+                    reviewItem.classList.add('review-item');
+                    
+                    const reviewQuestion = document.createElement('div');
+                    reviewQuestion.classList.add('review-question');
+                    reviewQuestion.textContent = `Questão ${index + 1}: ${question.question}`;
+                    reviewItem.appendChild(reviewQuestion);
+                    
+                    const userAnswer = document.createElement('div');
+                    userAnswer.classList.add('review-answer');
+                    userAnswer.innerHTML = `<strong>Sua resposta:</strong> ${question.options[userAnswers[index]]}`;
+                    
+                    if (userAnswers[index] === question.correctIndex) {
+                        userAnswer.classList.add('correct-answer');
+                    } else {
+                        userAnswer.classList.add('incorrect-answer');
+                    }
+                    
+                    reviewItem.appendChild(userAnswer);
+                    
+                    const correctAnswer = document.createElement('div');
+                    correctAnswer.classList.add('review-answer', 'correct-answer');
+                    correctAnswer.innerHTML = `<strong>Resposta correta:</strong> ${question.options[question.correctIndex]}`;
+                    reviewItem.appendChild(correctAnswer);
+                    
+                    const explanation = document.createElement('div');
+                    explanation.classList.add('review-explanation');
+                    explanation.innerHTML = `<strong>Explicação:</strong> ${question.hint}`;
+                    reviewItem.appendChild(explanation);
+                    
+                    reviewQuestionsElement.appendChild(reviewItem);
+                });
+                
+                reviewContainer.style.display = 'block';
+                reviewButton.textContent = 'Ocultar Revisão';
+            } else {
+                reviewContainer.style.display = 'none';
+                reviewButton.textContent = 'Revisar Respostas';
             }
         }
 
-        // Mostrar resultados
-        function showResults() {
-            attempts++;
-            attemptsHistory.push({
-                attempt: attempts,
-                score: score,
-                total: questions.length,
-                percentage: (score / questions.length) * 100,
-                answers: [...userAnswers]
+        // Gerar gráficos de desempenho
+        function generateCharts() {
+            // Dados para o gráfico de desempenho
+            const performanceData = {
+                labels: ['Corretas', 'Incorretas'],
+                datasets: [{
+                    data: [score, questions.length - score],
+                    backgroundColor: ['#4caf50', '#f44336'],
+                    hoverBackgroundColor: ['#66bb6a', '#ef5350']
+                }]
+            };
+            
+            // Dados para o gráfico por categoria
+            const categories = [...new Set(questions.map(q => q.category))];
+            const categoryData = {
+                labels: categories,
+                datasets: [{
+                    label: 'Acertos por categoria',
+                    data: categories.map(category => {
+                        const categoryQuestions = questions.filter(q => q.category === category);
+                        const correctAnswers = categoryQuestions.filter((q, i) => {
+                            const globalIndex = questions.indexOf(q);
+                            return userAnswers[globalIndex] === q.correctIndex;
+                        });
+                        return (correctAnswers.length / categoryQuestions.length) * 100;
+                    }),
+                    backgroundColor: '#2196f3',
+                    borderColor: '#0d47a1',
+                    borderWidth: 1
+                }]
+            };
+            
+            // Criar gráfico de pizza
+            new Chart(document.getElementById('performance-chart'), {
+                type: 'pie',
+                data: performanceData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Desempenho Geral'
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
             });
             
-            document.getElementById('quiz').style.display = 'none';
-            document.getElementById('results').style.display = 'block';
-            
-            document.getElementById('score').textContent = `Você acertou ${score} de ${questions.length} questões (${((score / questions.length) * 100).toFixed(1)}%)`;
-            document.getElementById('attempts-info').textContent = `Tentativa número: ${attempts}`;
-            
-            createCharts();
-        }
-
-        // Criar gráficos
-        function createCharts() {
-            const chartsContainer = document.getElementById('charts-container');
-            chartsContainer.innerHTML = '';
-            
-            // Gráfico de desempenho por tentativa
-            const performanceChartBox = document.createElement('div');
-            performanceChartBox.className = 'chart-box';
-            performanceChartBox.innerHTML = '<h3>Desempenho por Tentativa</h3><canvas id="performance-chart"></canvas>';
-            chartsContainer.appendChild(performanceChartBox);
-            
-            const performanceCtx = document.getElementById('performance-chart').getContext('2d');
-            new Chart(performanceCtx, {
+            // Criar gráfico de barras
+            new Chart(document.getElementById('category-chart'), {
                 type: 'bar',
-                data: {
-                    labels: attemptsHistory.map(attempt => `Tentativa ${attempt.attempt}`),
-                    datasets: [{
-                        label: 'Percentual de Acertos',
-                        data: attemptsHistory.map(attempt => attempt.percentage),
-                        backgroundColor: 'rgba(26, 58, 95, 0.7)',
-                        borderColor: 'rgba(26, 58, 95, 1)',
-                        borderWidth: 1
-                    }]
-                },
+                data: categoryData,
                 options: {
+                    responsive: true,
                     scales: {
                         y: {
                             beginAtZero: true,
@@ -848,75 +1008,16 @@
                                 text: 'Percentual de Acertos (%)'
                             }
                         }
-                    }
-                }
-            });
-            
-            // Gráfico de distribuição de acertos por questão
-            const questionChartBox = document.createElement('div');
-            questionChartBox.className = 'chart-box';
-            questionChartBox.innerHTML = '<h3>Acertos por Questão</h3><canvas id="question-chart"></canvas>';
-            chartsContainer.appendChild(questionChartBox);
-            
-            // Calcular percentual de acerto por questão em todas as tentativas
-            const questionAccuracy = new Array(questions.length).fill(0);
-            attemptsHistory.forEach(attempt => {
-                attempt.answers.forEach((answer, index) => {
-                    if (answer === questions[index].answer) {
-                        questionAccuracy[index]++;
-                    }
-                });
-            });
-            
-            // Converter para percentual
-            for (let i = 0; i < questionAccuracy.length; i++) {
-                questionAccuracy[i] = (questionAccuracy[i] / attempts) * 100;
-            }
-            
-            const questionCtx = document.getElementById('question-chart').getContext('2d');
-            new Chart(questionCtx, {
-                type: 'bar',
-                data: {
-                    labels: questions.map((_, index) => `Q${index + 1}`),
-                    datasets: [{
-                        label: 'Percentual de Acerto',
-                        data: questionAccuracy,
-                        backgroundColor: 'rgba(140, 35, 24, 0.7)',
-                        borderColor: 'rgba(140, 35, 24, 1)',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 100,
-                            title: {
-                                display: true,
-                                text: 'Percentual de Acerto (%)'
-                            }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Desempenho por Categoria'
                         }
                     }
                 }
             });
         }
-
-        // Reiniciar o quiz
-        function restartQuiz() {
-            currentQuestion = 0;
-            userAnswers = [];
-            document.getElementById('results').style.display = 'none';
-            document.getElementById('quiz').style.display = 'block';
-            initQuiz();
-        }
-
-        // Event listeners
-        document.getElementById('restart-btn').addEventListener('click', restartQuiz);
-
-        // Inicializar o quiz quando a página carregar
-        window.onload = function() {
-            initQuiz();
-        };
     </script>
 </body>
 </html>
