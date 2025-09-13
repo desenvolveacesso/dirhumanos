@@ -1,0 +1,922 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questões de Direitos Humanos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a3a5f;
+            --secondary-color: #8c2318;
+            --accent-color: #d4af37;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .question-number {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            line-height: 1.4;
+        }
+        
+        .options {
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            display: block;
+            margin-bottom: 12px;
+            padding: 12px 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background-color: #e9e9e9;
+            border-color: #ccc;
+        }
+        
+        .option.selected {
+            background-color: #e1edf7;
+            border-color: var(--primary-color);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #0f2942;
+        }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        #submit-btn {
+            background-color: var(--secondary-color);
+        }
+        
+        #submit-btn:hover {
+            background-color: #6c1a10;
+        }
+        
+        #restart-btn {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        #restart-btn:hover {
+            background-color: #c19b2e;
+        }
+        
+        .results-container {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .score {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .attempts-info {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .charts-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        
+        .chart-box {
+            width: 100%;
+            max-width: 450px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .article-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .article-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .article-section {
+            margin-bottom: 25px;
+        }
+        
+        .article-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .charts-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .chart-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Direitos Humanos - Sistema de Questões</h1>
+        <p>Teste seus conhecimentos sobre a evolução histórica e fundamentação dos Direitos Humanos</p>
+    </header>
+    
+    <div class="container">
+        <div class="article-container">
+            <h2>Evolução Histórica e Fundamentação dos Direitos Humanos</h2>
+            
+            <div class="article-section">
+                <h3>Introdução</h3>
+                <p>Os Direitos Humanos representam um conjunto de princípios e garantias fundamentais inerentes a todos os seres humanos, independentemente de sua nacionalidade, sexo, origem étnica, religião ou qualquer outra condição. Sua evolução histórica demonstra um processo contínuo de reconhecimento e expansão da proteção aos direitos fundamentais, formado a partir de eventos históricos, movimentos sociais e do desenvolvimento do direito internacional.</p>
+            </div>
+            
+            <div class="article-section">
+                <h3>Evolução Histórica dos Direitos Humanos</h3>
+                <p>A trajetória histórica dos Direitos Humanos pode ser dividida em vários marcos importantes. O Período Axial (800 a.C. - 200 a.C.) representou o nascimento espiritual do ser humano, com o surgimento de uma consciência crítica e racional. A Reforma Religiosa no século XVI trouxe a reivindicação do direito à liberdade religiosa, rompendo com a ligação tradicional entre direitos humanos e prerrogativas estamentais.</p>
+                <p>O Iluminismo (séculos XVII e XVIII), com pensadores como John Locke e Immanuel Kant, fortaleceu as ideias sobre a dignidade da pessoa humana. A ascensão do Estado Liberal trouxe a positivação dos direitos humanos em textos escritos, como a Declaração de Independência dos Estados Unidos (1776) e a Declaração dos Direitos do Homem e do Cidadão (1789).</p>
+                <p>A transição para o Estado Social ampliou o conceito de direitos humanos para incluir direitos sociais, econômicos e culturais. O impacto da Segunda Guerra Mundial expôs a fragilidade dos direitos humanos e levou à criação de mecanismos internacionais de proteção, como o Tribunal de Nuremberg.</p>
+                <p>O pós-guerra marcou o início da internacionalização dos direitos humanos, com a criação das Nações Unidas em 1945 e a Declaração Universal dos Direitos Humanos em 1948. A Declaração de Viena (1993) reafirmou a universalidade, indivisibilidade e interdependência dos direitos humanos, reconhecendo a importância das particularidades históricas, culturais e religiosas em sua implementação.</p>
+            </div>
+            
+            <div class="article-section">
+                <h3>Fundamentação dos Direitos Humanos</h3>
+                <p>Segundo o doutrinador Fábio Konder Comparato, a fundamentação dos Direitos Humanos reside na dignidade inerente a cada ser humano. Esta perspectiva refuta o positivismo jurídico, que defende que o fundamento do Direito reside apenas na forma como as leis são criadas e aplicadas, sem recorrer a valores morais ou éticos exteriores ao sistema jurídico.</p>
+                <p>A dignidade humana é apresentada como o verdadeiro fundamento dos direitos humanos, baseando-se em cinco características essenciais: liberdade (capacidade de agir e fazer escolhas éticas), autoconsciência (consciência da própria individualidade e finitude), sociabilidade (desenvolvimento pleno através da convivência social), historicidade (natureza humana em constante transformação) e unicidade existencial (cada ser humano é único e insubstituível).</p>
+                <p>Estas características fundamentam a universalidade dos direitos humanos, que devem ser garantidos independentemente de particularidades individuais ou sociais, pois a dignidade é intrínseca a cada pessoa.</p>
+            </div>
+            
+            <div class="article-section">
+                <h3>Conclusão</h3>
+                <p>A evolução histórica e a fundamentação filosófica dos Direitos Humanos demonstram que estes representam a garantia da dignidade de cada indivíduo. Mesmo com a eventual supressão do Estado-nação, a necessidade e o reconhecimento dos direitos humanos permaneceriam, pois estes representam o próprio sentido da história humana. A dignidade humana não é uma concessão do Estado ou de qualquer outra instituição, mas sim uma característica fundamental de cada ser humano, que impõe o dever de reconhecer e proteger os direitos de todos.</p>
+            </div>
+        </div>
+        
+        <div class="quiz-container" id="quiz">
+            <!-- As questões serão inseridas aqui via JavaScript -->
+        </div>
+        
+        <div class="results-container" id="results" style="display: none;">
+            <h2>Resultado</h2>
+            <div class="score" id="score"></div>
+            <div class="attempts-info" id="attempts-info"></div>
+            <button id="restart-btn">Refazer Questionário</button>
+            
+            <div class="charts-container" id="charts-container">
+                <!-- Os gráficos serão inseridos aqui via JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Desenvolvido para estudo de Direitos Humanos - 2025</p>
+    </footer>
+
+    <script>
+        // Questões baseadas no material fornecido
+        const questions = [
+            {
+                question: "Segundo Karl Jaspers, o que caracterizou o Período Axial (800 a.C. - 200 a.C.)?",
+                options: [
+                    "O surgimento do Estado moderno",
+                    "O nascimento espiritual do ser humano com consciência crítica e racional",
+                    "A consolidação do direito romano",
+                    "A expansão dos impérios europeus"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual foi a principal contribuição da Reforma Religiosa (século XVI) para os direitos humanos?",
+                options: [
+                    "Estabelecimento do direito divino dos reis",
+                    "Reivindicação do direito à liberdade religiosa",
+                    "Criação do conceito de soberania nacional",
+                    "Unificação das igrejas cristãs"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual pensador iluminista defendia os direitos naturais inalienáveis do homem, limitando o poder do Estado?",
+                options: [
+                    "Immanuel Kant",
+                    "Jean-Jacques Rousseau",
+                    "John Locke",
+                    "Montesquieu"
+                ],
+                answer: 2
+            },
+            {
+                question: "O que Immanuel Kant defendia em relação à dignidade humana?",
+                options: [
+                    "Que era uma concessão do Estado",
+                    "Que deveria ser conquistada através do mérito",
+                    "Que o homem não pode ser usado como meio para fins específicos",
+                    "Que era reservada apenas aos cidadãos de bem"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual documento histórico consagrou os direitos humanos em textos escritos, marcando a passagem das afirmações filosóficas para um sistema de direitos positivos?",
+                options: [
+                    "Código de Hamurábi",
+                    "Constituição Brasileira de 1988",
+                    "Declaração dos Direitos do Homem e do Cidadão (1789)",
+                    "Tratado de Versalhes"
+                ],
+                answer: 2
+            },
+            {
+                question: "O que marcou a transição do Estado Liberal para o Estado Social?",
+                options: [
+                    "A ênfase exclusiva nos direitos civis e políticos",
+                    "A inclusão de direitos sociais, econômicos e culturais",
+                    "A redução da intervenção estatal na economia",
+                    "O fortalecimento do poder absoluto do monarca"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual evento histórico expôs a fragilidade dos direitos humanos e a necessidade de mecanismos internacionais de proteção?",
+                options: [
+                    "A Primeira Guerra Mundial",
+                    "A Revolução Francesa",
+                    "A Segunda Guerra Mundial",
+                    "A Guerra Fria"
+                ],
+                answer: 2
+            },
+            {
+                question: "O que o Tribunal de Nuremberg consolidou em relação aos direitos humanos?",
+                options: [
+                    "A soberania nacional absoluta dos Estados",
+                    "A ideia de que a soberania nacional não é absoluta e que indivíduos têm direitos protegidos pelo direito internacional",
+                    "A superioridade jurídica dos sistemas nacionais sobre o direito internacional",
+                    "A impunidade para crimes cometidos por agentes do Estado"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual documento estabeleceu um padrão de conduta para os Estados em relação aos direitos humanos, apesar de não ter força de lei?",
+                options: [
+                    "Carta das Nações Unidas",
+                    "Pacto Internacional de Direitos Civis e Políticos",
+                    "Declaração Universal dos Direitos Humanos",
+                    "Declaração de Viena"
+                ],
+                answer: 2
+            },
+            {
+                question: "O que a Declaração de Viena (1993) reafirmou sobre os direitos humanos?",
+                options: [
+                    "Sua aplicação restrita aos países ocidentais",
+                    "Sua subordinação aos interesses nacionais",
+                    "Sua universalidade, indivisibilidade e interdependência",
+                    "Sua natureza meramente declaratória"
+                ],
+                answer: 2
+            },
+            {
+                question: "Segundo Fábio Konder Comparato, onde reside a justificativa ética e filosófica dos direitos humanos?",
+                options: [
+                    "Na vontade do legislador",
+                    "No poder coercitivo do Estado",
+                    "Na dignidade inerente a cada ser humano",
+                    "Nas tradições culturais de cada sociedade"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual filósofo introduziu a utilização do conceito de 'fundamento' no âmbito da ética como a razão justificativa das ações humanas?",
+                options: [
+                    "Aristóteles",
+                    "Immanuel Kant",
+                    "John Locke",
+                    "Thomas Hobbes"
+                ],
+                answer: 1
+            },
+            {
+                question: "O que o positivismo jurídico defende em relação ao fundamento do Direito?",
+                options: [
+                    "Que reside nos valores morais universais",
+                    "Que se baseia na vontade divina",
+                    "Que reside na forma como as leis são criadas e aplicadas, sem recorrer a valores externos",
+                    "Que deriva da natureza racional do ser humano"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual é a crítica de Comparato ao positivismo jurídico?",
+                options: [
+                    "Que é excessivamente abstrato e desvinculado da realidade",
+                    "Que não oferece uma razão justificativa sólida para a validade do Direito",
+                    "Que privilegia demais os direitos individuais em detrimento dos coletivos",
+                    "Que é incompatível com os sistemas democráticos"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual tradição influenciou a visão ocidental sobre a dignidade humana destacando a singularidade do homem como criação de um Deus único?",
+                options: [
+                    "Tradição Grega",
+                    "Tradição Judaica",
+                    "Tradição Romana",
+                    "Tradição Oriental"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual tradição influenciou a visão ocidental sobre a dignidade humana enfatizando a racionalidade e a capacidade de autodeterminação?",
+                options: [
+                    "Tradição Grega",
+                    "Tradição Judaica",
+                    "Tradição Romana",
+                    "Tradição Oriental"
+                ],
+                answer: 0
+            },
+            {
+                question: "Qual tradição influenciou a visão ocidental sobre a dignidade humana destacando a ideia de cidadania e direitos?",
+                options: [
+                    "Tradição Grega",
+                    "Tradição Judaica",
+                    "Tradição Romana",
+                    "Tradição Oriental"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual característica da dignidade humana se refere à capacidade de agir e fazer escolhas éticas?",
+                options: [
+                    "Autoconsciência",
+                    "Liberdade",
+                    "Sociabilidade",
+                    "Historicidade"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual característica da dignidade humana se refere à consciência da própria individualidade e finitude?",
+                options: [
+                    "Autoconsciência",
+                    "Liberdade",
+                    "Sociabilidade",
+                    "Historicidade"
+                ],
+                answer: 0
+            },
+            {
+                question: "Qual característica da dignidade humana se refere ao desenvolvimento pleno através da convivência social?",
+                options: [
+                    "Autoconsciência",
+                    "Liberdade",
+                    "Sociabilidade",
+                    "Historicidade"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual característica da dignidade humana se refere à natureza humana em constante transformação?",
+                options: [
+                    "Autoconsciência",
+                    "Liberdade",
+                    "Sociabilidade",
+                    "Historicidade"
+                ],
+                answer: 3
+            },
+            {
+                question: "Qual característica da dignidade humana se refere ao fato de que cada ser humano é único e insubstituível?",
+                options: [
+                    "Autoconsciência",
+                    "Liberdade",
+                    "Sociabilidade",
+                    "Unicidade existencial"
+                ],
+                answer: 3
+            },
+            {
+                question: "O que significa a universalidade dos direitos humanos?",
+                options: [
+                    "Que devem ser aplicados apenas nos países ocidentais",
+                    "Que devem ser garantidos independentemente de particularidades individuais ou sociais",
+                    "Que devem seguir um modelo único de implementação em todos os países",
+                    "Que são baseados em princípios religiosos universais"
+                ],
+                answer: 1
+            },
+            {
+                question: "Por que, segundo Comparato, os direitos humanos permaneceriam mesmo com a eventual supressão do Estado-nação?",
+                options: [
+                    "Porque são garantidos por organizações internacionais",
+                    "Porque representam o próprio sentido da história humana",
+                    "Porque estão inscritos na natureza biológica do homem",
+                    "Porque são necessários para a manutenção da ordem global"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual documento estabeleceu pela primeira vez a responsabilidade individual por crimes contra a humanidade?",
+                options: [
+                    "Declaração Universal dos Direitos Humanos",
+                    "Carta das Nações Unidas",
+                    "Estatuto do Tribunal de Nuremberg",
+                    "Pacto de San José da Costa Rica"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual foi o principal avanço da Declaração Universal dos Direitos Humanos de 1948?",
+                options: [
+                    "Estabelecer sanções para países violadores de direitos humanos",
+                    "Criar um tribunal internacional permanente para julgar crimes contra a humanidade",
+                    "Estabelecer um catálogo universal de direitos aplicáveis a todos os seres humanos",
+                    "Subordinar a soberania dos Estados às determinações da ONU"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual conceito foi consagrado pela Declaração de Viena de 1993?",
+                options: [
+                    "A primazia dos direitos civis e políticos sobre os direitos sociais",
+                    "A relativização dos direitos humanos com base nas particularidades culturais",
+                    "A indivisibilidade e interdependência de todos os direitos humanos",
+                    "A superioridade do direito interno sobre o direito internacional"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual é a relação entre dignidade humana e direitos humanos, segundo Comparato?",
+                options: [
+                    "A dignidade humana é uma concessão do Estado através dos direitos humanos",
+                    "Os direitos humanos são a expressão jurídica da dignidade humana",
+                    "A dignidade humana limita o alcance dos direitos humanos",
+                    "Não há relação direta entre os dois conceitos"
+                ],
+                answer: 1
+            },
+            {
+                question: "O que diferencia a perspectiva de Comparato sobre direitos humanos do positivismo jurídico?",
+                options: [
+                    "Comparato defende que o direito deve estar separado da moral",
+                    "Comparato busca um fundamento ético externo ao direito positivo",
+                    "Comparato rejeita a ideia de universalidade dos direitos humanos",
+                    "Comparato defende que apenas os direitos positivados são válidos"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual foi a contribuição do Iluminismo para a fundamentação dos direitos humanos?",
+                options: [
+                    "A defesa do direito divino dos reis",
+                    "A ideia de que os direitos derivam do Estado",
+                    "A concepção de direitos naturais inerentes à pessoa humana",
+                    "A negação da racionalidade como fundamento dos direitos"
+                ],
+                answer: 2
+            },
+            {
+                question: "Qual é o significado da historicidade como característica da dignidade humana?",
+                options: [
+                    "Que os direitos humanos são imutáveis ao longo da história",
+                    "Que a natureza humana é fixa e determinada biologicamente",
+                    "Que a humanidade está em constante processo de transformação",
+                    "Que os direitos humanos devem ser interpretados conforme o contexto histórico"
+                ],
+                answer: 2
+            },
+            {
+                question: "Por que a sociabilidade é considerada uma característica fundamental da dignidade humana?",
+                options: [
+                    "Porque o ser humano desenvolve sua plenitude através da convivência social",
+                    "Porque a sociedade precede o indivíduo em importância",
+                    "Porque os direitos coletivos são superiores aos direitos individuais",
+                    "Porque o Estado é a expressão máxima da organização social"
+                ],
+                answer: 0
+            },
+            {
+                question: "O que significa a unicidade existencial como característica da dignidade humana?",
+                options: [
+                    "Que todos os seres humanos são iguais em direitos e dignidade",
+                    "Que cada pessoa é única e insubstituível",
+                    "Que a existência humana precede a essência",
+                    "Que a vida humana tem valor absoluto"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual a importância do Tribunal de Nuremberg para o desenvolvimento dos direitos humanos?",
+                options: [
+                    "Estabeleceu a primazia do direito internacional sobre o direito interno",
+                    "Consolidou o princípio da responsabilidade individual por crimes contra a humanidade",
+                    "Criou o primeiro código penal internacional",
+                    "Reconheceu a imunidade de chefes de Estado por crimes internacionais"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual a principal crítica à visão ocidental de direitos humanos?",
+                options: [
+                    "Ser excessivamente individualista",
+                    "Não reconhecer a liberdade religiosa",
+                    "Desconsiderar a importância do Estado",
+                    "Negar a universalidade dos direitos"
+                ],
+                answer: 0
+            },
+            {
+                question: "Como a Declaração de Viena de 1993 respondeu às críticas sobre a universalidade dos direitos humanos?",
+                options: [
+                    "Reconheceu a universalidade mas admitiu particularidades nacionais e regionais na implementação",
+                    "Abandonou o princípio da universalidade em favor do relativismo cultural",
+                    "Estabeleceu que cada região deveria ter sua própria declaração de direitos humanos",
+                    "Determinou que os direitos civis e políticos seriam universais, mas os sociais e culturais relativos"
+                ],
+                answer: 0
+            },
+            {
+                question: "Qual a contribuição de Immanuel Kant para a fundamentação filosófica dos direitos humanos?",
+                options: [
+                    "A defesa do utilitarismo como base ética",
+                    "A ideia do imperativo categórico e da dignidade humana",
+                    "A concepção de que os direitos derivam do contrato social",
+                    "A negação da liberdade como fundamento dos direitos"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual a relação entre a dignidade humana e a universalidade dos direitos humanos?",
+                options: [
+                    "A dignidade é variável conforme a cultura, portanto os direitos humanos não podem ser universais",
+                    "Como a dignidade é inerente a todo ser humano, os direitos devem ser universais",
+                    "A universalidade dos direitos humanos independe do conceito de dignidade",
+                    "A dignidade humana justifica que cada cultura tenha seus próprios direitos humanos"
+                ],
+                answer: 1
+            },
+            {
+                question: "Por que, segundo Comparato, a dignidade humana não pode ser uma concessão do Estado?",
+                options: [
+                    "Porque o Estado é uma instituição recente na história humana",
+                    "Porque a dignidade é anterior e superior ao Estado",
+                    "Porque os Estados frequentemente violam a dignidade humana",
+                    "Porque a dignidade humana deriva do direito internacional"
+                ],
+                answer: 1
+            }
+        ];
+
+        // Variáveis globais
+        let currentQuestion = 0;
+        let score = 0;
+        let attempts = 0;
+        let userAnswers = [];
+        let attemptsHistory = [];
+
+        // Inicializar o quiz
+        function initQuiz() {
+            const quizContainer = document.getElementById('quiz');
+            quizContainer.innerHTML = '';
+            
+            // Criar elemento para o número da questão
+            const questionNumber = document.createElement('div');
+            questionNumber.className = 'question-number';
+            questionNumber.textContent = `Questão ${currentQuestion + 1} de ${questions.length}`;
+            quizContainer.appendChild(questionNumber);
+            
+            // Criar elemento para a pergunta
+            const questionElement = document.createElement('div');
+            questionElement.className = 'question';
+            questionElement.textContent = questions[currentQuestion].question;
+            quizContainer.appendChild(questionElement);
+            
+            // Criar elemento para as opções
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'options';
+            
+            questions[currentQuestion].options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                optionElement.dataset.index = index;
+                optionElement.addEventListener('click', selectOption);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            quizContainer.appendChild(optionsContainer);
+            
+            // Criar botões de navegação
+            const navigationContainer = document.createElement('div');
+            navigationContainer.className = 'navigation';
+            
+            const prevButton = document.createElement('button');
+            prevButton.textContent = 'Anterior';
+            prevButton.id = 'prev-btn';
+            prevButton.disabled = currentQuestion === 0;
+            prevButton.addEventListener('click', goToPreviousQuestion);
+            
+            const nextButton = document.createElement('button');
+            nextButton.textContent = currentQuestion === questions.length - 1 ? 'Finalizar' : 'Próxima';
+            nextButton.id = 'next-btn';
+            nextButton.disabled = userAnswers[currentQuestion] === undefined;
+            nextButton.addEventListener('click', goToNextQuestion);
+            
+            navigationContainer.appendChild(prevButton);
+            navigationContainer.appendChild(nextButton);
+            
+            quizContainer.appendChild(navigationContainer);
+            
+            // Se já houver uma resposta selecionada para esta questão, marcar a opção
+            if (userAnswers[currentQuestion] !== undefined) {
+                const options = optionsContainer.querySelectorAll('.option');
+                options[userAnswers[currentQuestion]].classList.add('selected');
+            }
+        }
+
+        // Selecionar uma opção
+        function selectOption(event) {
+            const selectedOption = event.target;
+            const options = document.querySelectorAll('.option');
+            
+            // Remover seleção anterior
+            options.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Adicionar seleção atual
+            selectedOption.classList.add('selected');
+            
+            // Salvar resposta do usuário
+            userAnswers[currentQuestion] = parseInt(selectedOption.dataset.index);
+            
+            // Habilitar botão de próxima
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        // Ir para a próxima questão
+        function goToNextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                initQuiz();
+            } else {
+                calculateScore();
+                showResults();
+            }
+        }
+
+        // Ir para a questão anterior
+        function goToPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                initQuiz();
+            }
+        }
+
+        // Calcular pontuação
+        function calculateScore() {
+            score = 0;
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] === questions[i].answer) {
+                    score++;
+                }
+            }
+        }
+
+        // Mostrar resultados
+        function showResults() {
+            attempts++;
+            attemptsHistory.push({
+                attempt: attempts,
+                score: score,
+                total: questions.length,
+                percentage: (score / questions.length) * 100,
+                answers: [...userAnswers]
+            });
+            
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            document.getElementById('score').textContent = `Você acertou ${score} de ${questions.length} questões (${((score / questions.length) * 100).toFixed(1)}%)`;
+            document.getElementById('attempts-info').textContent = `Tentativa número: ${attempts}`;
+            
+            createCharts();
+        }
+
+        // Criar gráficos
+        function createCharts() {
+            const chartsContainer = document.getElementById('charts-container');
+            chartsContainer.innerHTML = '';
+            
+            // Gráfico de desempenho por tentativa
+            const performanceChartBox = document.createElement('div');
+            performanceChartBox.className = 'chart-box';
+            performanceChartBox.innerHTML = '<h3>Desempenho por Tentativa</h3><canvas id="performance-chart"></canvas>';
+            chartsContainer.appendChild(performanceChartBox);
+            
+            const performanceCtx = document.getElementById('performance-chart').getContext('2d');
+            new Chart(performanceCtx, {
+                type: 'bar',
+                data: {
+                    labels: attemptsHistory.map(attempt => `Tentativa ${attempt.attempt}`),
+                    datasets: [{
+                        label: 'Percentual de Acertos',
+                        data: attemptsHistory.map(attempt => attempt.percentage),
+                        backgroundColor: 'rgba(26, 58, 95, 0.7)',
+                        borderColor: 'rgba(26, 58, 95, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Percentual de Acertos (%)'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Gráfico de distribuição de acertos por questão
+            const questionChartBox = document.createElement('div');
+            questionChartBox.className = 'chart-box';
+            questionChartBox.innerHTML = '<h3>Acertos por Questão</h3><canvas id="question-chart"></canvas>';
+            chartsContainer.appendChild(questionChartBox);
+            
+            // Calcular percentual de acerto por questão em todas as tentativas
+            const questionAccuracy = new Array(questions.length).fill(0);
+            attemptsHistory.forEach(attempt => {
+                attempt.answers.forEach((answer, index) => {
+                    if (answer === questions[index].answer) {
+                        questionAccuracy[index]++;
+                    }
+                });
+            });
+            
+            // Converter para percentual
+            for (let i = 0; i < questionAccuracy.length; i++) {
+                questionAccuracy[i] = (questionAccuracy[i] / attempts) * 100;
+            }
+            
+            const questionCtx = document.getElementById('question-chart').getContext('2d');
+            new Chart(questionCtx, {
+                type: 'bar',
+                data: {
+                    labels: questions.map((_, index) => `Q${index + 1}`),
+                    datasets: [{
+                        label: 'Percentual de Acerto',
+                        data: questionAccuracy,
+                        backgroundColor: 'rgba(140, 35, 24, 0.7)',
+                        borderColor: 'rgba(140, 35, 24, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Percentual de Acerto (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Reiniciar o quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = [];
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('quiz').style.display = 'block';
+            initQuiz();
+        }
+
+        // Event listeners
+        document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+
+        // Inicializar o quiz quando a página carregar
+        window.onload = function() {
+            initQuiz();
+        };
+    </script>
+</body>
+</html>
